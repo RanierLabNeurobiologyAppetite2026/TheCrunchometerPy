@@ -155,6 +155,9 @@ Displays citation information, license terms, and author credits.
 
 ```
 TheCrunchometerPy/
+├── .github/
+│   └── workflows/
+│       └── build-windows.yml              # GitHub Actions: Windows .exe build
 ├── README.md                              # This file
 ├── USAGE_GUIDE.md                         # Detailed usage guide
 ├── crunchometer_python/
@@ -184,7 +187,8 @@ TheCrunchometerPy/
 │   ├── audio_player.py                    # Audio playback (afplay/ffplay)
 │   ├── app_paths.py                       # Resource & binary path resolution
 │   ├── build_macos.sh                     # macOS .app + DMG build script
-│   ├── TheCrunchometer.spec               # PyInstaller spec file
+│   ├── TheCrunchometer.spec               # PyInstaller spec file (macOS)
+│   ├── TheCrunchometer_windows.spec       # PyInstaller spec file (Windows)
 │   └── models/                            # Pre-trained models
 │       ├── svm_model_data.json            # ECOC SVM weights
 │       └── resnet_metadata.json           # ResNet parameters
@@ -250,7 +254,18 @@ tqdm>=4.62
 - **FFprobe** — included with FFmpeg; used for file metadata queries
 - **FFplay** — used for synchronized audio playback in the Trajectory Explorer and Video Clipper
 
-All three binaries are bundled automatically inside the macOS `.app` by the build script.
+All three binaries are bundled automatically inside the macOS `.app` and Windows `.exe` by their respective build scripts.
+
+---
+
+## Pre-built Downloads
+
+Standalone executables are available on the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases) — no Python installation required.
+
+| Platform | File | Notes |
+|----------|------|-------|
+| **macOS** (Apple Silicon) | `TheCrunchometer-2.0.0-macOS-arm64.dmg` | Drag to Applications. First launch: right-click → Open (Gatekeeper) |
+| **Windows** (x64) | `TheCrunchometer-2.0.0-Windows-x64.zip` | Extract and run `TheCrunchometer.exe`. SmartScreen: click "More info" → "Run anyway" |
 
 ---
 
@@ -273,6 +288,24 @@ Open the DMG, drag **The Crunchometer** to Applications, and double-click. On fi
 
 ---
 
+## Windows EXE Distribution
+
+A standalone Windows executable is built automatically via GitHub Actions whenever a new Release is published. It bundles Python, all dependencies, and FFmpeg binaries — no installation needed.
+
+### Downloading
+
+Go to the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases), download the `TheCrunchometer-*-Windows-x64.zip` file, extract it, and run `TheCrunchometer.exe`.
+
+### Windows SmartScreen warning
+
+Since the executable is not code-signed, Windows SmartScreen may show a warning on first launch. Click **"More info"** and then **"Run anyway"** to proceed.
+
+### Building manually (GitHub Actions)
+
+The Windows `.exe` is built by a GitHub Actions workflow (`.github/workflows/build-windows.yml`). To trigger a build manually, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**. The build takes approximately 10–15 minutes.
+
+---
+
 ## Troubleshooting
 
 | Problem | Solution |
@@ -283,6 +316,7 @@ Open the DMG, drag **The Crunchometer** to Applications, and double-click. On fi
 | Large OGG files crash or hang | Fixed in v2.0 — FFmpeg-piped loading + auto 1s windows |
 | Spectrogram error `nfft < nperseg` | Fixed in v2.0 — nfft auto-adjusts to ≥ nperseg |
 | Dynamic threshold drag resets to 0.10 | Fixed in v2.0 — formula corrected |
+| Windows SmartScreen blocks the app | Click "More info" → "Run anyway" |
 
 ---
 

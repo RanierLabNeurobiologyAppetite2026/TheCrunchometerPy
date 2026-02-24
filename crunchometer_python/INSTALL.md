@@ -364,9 +364,10 @@ For Apple Silicon Macs (M1/M2/M3/M4), a pre-built `.app` bundle is available tha
 
 ### Using the DMG
 
-1. Open the `.dmg` file.
-2. Drag **The Crunchometer** to your Applications folder.
-3. Double-click to launch. If macOS Gatekeeper blocks it, right-click → **Open** → **Open**.
+1. Download from the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases).
+2. Open the `.dmg` file.
+3. Drag **The Crunchometer** to your Applications folder.
+4. Double-click to launch. If macOS Gatekeeper blocks it, right-click → **Open** → **Open**.
 
 ### Building from Source
 
@@ -376,6 +377,23 @@ cd crunchometer_python
 ```
 
 This script downloads ARM64 FFmpeg binaries, builds the `.app` via PyInstaller, signs it with ad-hoc codesign, and creates `dist/TheCrunchometer.dmg`.
+
+---
+
+## Windows Standalone EXE (No Python Required)
+
+A pre-built Windows executable is available that includes everything — Python, all packages, and FFmpeg binaries.
+
+### Using the EXE
+
+1. Download `TheCrunchometer-*-Windows-x64.zip` from the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases).
+2. Extract the ZIP file to any location (e.g., `C:\TheCrunchometer`).
+3. Run `TheCrunchometer.exe`.
+4. If Windows SmartScreen shows a warning, click **"More info"** → **"Run anyway"**.
+
+### Building from Source (via GitHub Actions)
+
+The Windows `.exe` is built automatically by GitHub Actions when a Release is published. To trigger a manual build, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**.
 
 ---
 
