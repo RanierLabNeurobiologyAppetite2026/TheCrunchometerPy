@@ -15,6 +15,9 @@ on:
   release:
     types: [published]     # Auto-build when a release is published
 
+permissions:
+  contents: write          # Required to upload assets to GitHub Releases
+
 jobs:
   build-windows:
     runs-on: windows-latest
