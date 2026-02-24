@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crunchometer"
+version = "2.0.0"
+description = "Acoustic analysis of feeding microstructure in rodents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Laboratory Neurobiology of Appetite", email = "ranier@cinvestav.mx"},
+    {name = "Benjamin Arroyo"},
+    {name = "Jesús Pérez-Ortega"},
+    {name = "Axl Lopez"},
+    {name = "Ranier Gutierrez"},
+]
+keywords = ["neuroscience", "feeding behavior", "acoustic analysis", "rodents", "ethogram"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "pandas>=1.3",
+    "librosa>=0.9",
+    "soundfile>=0.10",
+    "opencv-python>=4.5",
+    "scikit-learn>=1.0",
+    "filterpy>=1.4",
+    "matplotlib>=3.4",
+    "openpyxl>=3.0",
+    "tqdm>=4.62",
+    "moviepy>=2.0",
+    "pillow>=9.0",
+    "PyQt5>=5.15",
+]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.10", "plotly>=5.0"]
+dev = ["pytest>=7.0", "pytest-cov>=3.0", "black>=22.0", "ruff>=0.1"]
+all = ["crunchometer[web,dev]"]
+
+[project.scripts]
+crunchometer = "crunchometer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/LabNeurobiologyAppetite/crunchometer"
+Documentation = "https://crunchometer.readthedocs.io"
+Repository = "https://github.com/LabNeurobiologyAppetite/crunchometer"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

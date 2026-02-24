@@ -1,0 +1,79 @@
+# ==============================================================================
+# The Crunchometer - .gitignore
+# ==============================================================================
+
+# ---- macOS system files ----
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# ---- Python bytecode & caches ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+*.spec.bak
+
+# ---- Virtual environments ----
+venv/
+.venv/
+env/
+.conda/
+
+# ---- IDE / editor files ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- PyInstaller build artifacts ----
+crunchometer_python/build/
+crunchometer_python/dist/
+
+# ---- FFmpeg binaries (downloaded by build_macos.sh) ----
+crunchometer_python/bin/
+
+# ---- macOS app icon (generated from logo during build) ----
+crunchometer_python/TheCrunchometer.icns
+
+# ---- User data / test files (audio, video, results) ----
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.m4v
+
+# ---- Example / test data folder ----
+CrunchometerRunexample/
+crunchometer_python/CrunchometerRunexample/
+
+# ---- Generated data files ----
+crunchometer_python/analysis_log.txt
+crunchometer_python/real_video_results.xlsx
+crunchometer_python/ecoc_params_exported.mat
+crunchometer_python/FIX_SUMMARY.txt
+crunchometer_python/INSTALL_LOGO.txt
+
+# ---- User preferences (generated at runtime) ----
+crunchometer_python/CrunchometerPrefs.json
+crunchometer_python/roi_preferences.json
+roi_coordinates.json
+
+# ---- Claude / AI assistant task files ----
+tasks/
+.claude/
+
+# ---- Broken / temp directories ----
+crunchometer_python/{crunchometer/
+
+# ---- Jupyter / IPython ----
+.ipynb_checkpoints/
