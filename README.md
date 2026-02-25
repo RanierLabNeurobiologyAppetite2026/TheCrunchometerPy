@@ -265,7 +265,8 @@ Standalone executables are available on the [Releases page](https://github.com/R
 | Platform | File | Notes |
 |----------|------|-------|
 | **macOS** (Apple Silicon) | `TheCrunchometer-2.0.0-macOS-arm64.dmg` | Drag to Applications. First launch: right-click → Open (Gatekeeper) |
-| **Windows** (x64) | `TheCrunchometer-2.0.0-Windows-x64.zip` | Extract and run `TheCrunchometer.exe`. SmartScreen: click "More info" → "Run anyway" |
+| **Windows** (x64) Installer | `Setup_TheCrunchometer-2.0.0-Windows-x64.exe` | Setup wizard with Start Menu shortcut, Desktop icon, and uninstaller |
+| **Windows** (x64) Portable | `TheCrunchometer-2.0.0-Windows-x64.zip` | Extract anywhere and run — no installation needed |
 
 ---
 
@@ -290,11 +291,15 @@ Open the DMG, drag **The Crunchometer** to Applications, and double-click. On fi
 
 ## Windows EXE Distribution
 
-A standalone Windows executable is built automatically via GitHub Actions whenever a new Release is published. It bundles Python, all dependencies, and FFmpeg binaries — no installation needed.
+A standalone Windows executable is built automatically via GitHub Actions whenever a new Release is published. It bundles Python, all dependencies, and FFmpeg binaries — no Python installation needed.
 
-### Downloading
+### Option A: Setup Installer (recommended)
 
-Go to the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases), download the `TheCrunchometer-*-Windows-x64.zip` file, extract it, and run `TheCrunchometer.exe`.
+Download `Setup_TheCrunchometer-*-Windows-x64.exe` from the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases) and run it. The setup wizard will install The Crunchometer with a Start Menu shortcut, optional Desktop icon, and an uninstaller in "Add/Remove Programs".
+
+### Option B: Portable ZIP
+
+Download `TheCrunchometer-*-Windows-x64.zip`, extract it anywhere, and run `TheCrunchometer.exe`. No installation required.
 
 ### Windows SmartScreen warning
 
@@ -302,7 +307,7 @@ Since the executable is not code-signed, Windows SmartScreen may show a warning 
 
 ### Building manually (GitHub Actions)
 
-The Windows `.exe` is built by a GitHub Actions workflow (`.github/workflows/build-windows.yml`). To trigger a build manually, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**. The build takes approximately 10–15 minutes.
+The Windows build is produced by a GitHub Actions workflow (`.github/workflows/build-windows.yml`). To trigger a build manually, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**. The build takes approximately 10–15 minutes.
 
 ---
 

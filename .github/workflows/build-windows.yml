@@ -93,7 +93,7 @@ jobs:
           cd crunchometer_python
           pyinstaller --clean --noconfirm TheCrunchometer_windows.spec
 
-      # ── 7. Create ZIP archive ──
+      # ── 7. Create ZIP archive (portable version) ──
       - name: Create ZIP archive
         shell: pwsh
         run: |
@@ -104,17 +104,32 @@ jobs:
           $size = (Get-Item "crunchometer_python/dist/$zipName").Length / 1MB
           Write-Host "Size: $([math]::Round($size, 1)) MB"
 
-      # ── 8. Upload as build artifact (always) ──
-      - name: Upload build artifact
+      # ── 8. Build Windows Installer with Inno Setup ──
+      - name: Build Windows Installer
+        run: |
+          iscc crunchometer_python/installer_windows.iss
+          dir crunchometer_python\dist\Setup_*
+
+      # ── 9. Upload as build artifacts (always) ──
+      - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TheCrunchometer-Windows-x64
+          name: TheCrunchometer-Windows-x64-ZIP
           path: crunchometer_python/dist/TheCrunchometer-2.0.0-Windows-x64.zip
           retention-days: 30
 
-      # ── 9. Attach to GitHub Release (only on release event) ──
+      - name: Upload Installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheCrunchometer-Windows-x64-Setup
+          path: crunchometer_python/dist/Setup_TheCrunchometer-2.0.0-Windows-x64.exe
+          retention-days: 30
+
+      # ── 10. Attach to GitHub Release (only on release event) ──
       - name: Upload to Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: crunchometer_python/dist/TheCrunchometer-2.0.0-Windows-x64.zip
+          files: |
+            crunchometer_python/dist/TheCrunchometer-2.0.0-Windows-x64.zip
+            crunchometer_python/dist/Setup_TheCrunchometer-2.0.0-Windows-x64.exe

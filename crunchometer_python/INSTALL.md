@@ -384,7 +384,16 @@ This script downloads ARM64 FFmpeg binaries, builds the `.app` via PyInstaller, 
 
 A pre-built Windows executable is available that includes everything — Python, all packages, and FFmpeg binaries.
 
-### Using the EXE
+### Option A: Setup Installer (recommended)
+
+1. Download `Setup_TheCrunchometer-*-Windows-x64.exe` from the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases).
+2. Run the installer — it will guide you through a setup wizard.
+3. Choose an install location (default: `C:\Program Files\TheCrunchometer`).
+4. The installer creates a Start Menu shortcut and an optional Desktop icon.
+5. If Windows SmartScreen shows a warning, click **"More info"** → **"Run anyway"**.
+6. To uninstall, use **"Add/Remove Programs"** in Windows Settings.
+
+### Option B: Portable ZIP (no install)
 
 1. Download `TheCrunchometer-*-Windows-x64.zip` from the [Releases page](https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy/releases).
 2. Extract the ZIP file to any location (e.g., `C:\TheCrunchometer`).
@@ -393,7 +402,7 @@ A pre-built Windows executable is available that includes everything — Python,
 
 ### Building from Source (via GitHub Actions)
 
-The Windows `.exe` is built automatically by GitHub Actions when a Release is published. To trigger a manual build, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**.
+The Windows build is produced automatically by GitHub Actions when a Release is published. To trigger a manual build, go to the **Actions** tab in the repository, select **"Build Windows EXE"**, and click **"Run workflow"**.
 
 ---
 
