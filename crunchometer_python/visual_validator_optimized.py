@@ -25,6 +25,7 @@ try:
 except ImportError:
     HAS_AUDIO = False
 from audio_player import AudioPlayer
+from app_paths import subprocess_args as _sp_args
 from crunchometer.core.colors import get_all_colors
 
 
@@ -352,9 +353,9 @@ class VideoPlayerDialog(QDialog):
             import platform
             system = platform.system()
             if system == 'Darwin':
-                subprocess.Popen(['open', str(self.video_path)])
+                subprocess.Popen(['open', str(self.video_path)], **_sp_args())
             elif system == 'Windows':
-                subprocess.Popen(['start', str(self.video_path)], shell=True)
+                subprocess.Popen(['start', str(self.video_path)], shell=True, **_sp_args())
             else:
                 subprocess.Popen(['xdg-open', str(self.video_path)])
         except Exception as e:
@@ -964,9 +965,9 @@ class VisualValidator(QDialog):
                 import platform
                 system = platform.system()
                 if system == 'Darwin':
-                    subprocess.run(['open', snippet_file])
+                    subprocess.run(['open', snippet_file], **_sp_args())
                 elif system == 'Windows':
-                    subprocess.run(['start', snippet_file], shell=True)
+                    subprocess.run(['start', snippet_file], shell=True, **_sp_args())
                 else:
                     subprocess.run(['xdg-open', snippet_file])
             except Exception as e2:

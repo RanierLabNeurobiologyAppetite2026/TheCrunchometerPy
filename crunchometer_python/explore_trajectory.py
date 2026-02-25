@@ -41,7 +41,7 @@ from matplotlib.patches import Ellipse
 import matplotlib.pyplot as plt
 
 from crunchometer.core.colors import get_color, get_opencv_bgr_color
-from app_paths import ffmpeg_path as _get_ffmpeg
+from app_paths import ffmpeg_path as _get_ffmpeg, subprocess_args as _sp_args
 
 
 class TrajectoryExplorer(QMainWindow):
@@ -1280,7 +1280,7 @@ class TrajectoryExplorer(QMainWindow):
 
                 print(f"  Running FFmpeg...")
                 import subprocess
-                result = subprocess.run(cmd, capture_output=True, text=True)
+                result = subprocess.run(cmd, capture_output=True, text=True, **_sp_args())
 
                 if result.returncode == 0:
                     print(f"  ✓ FFmpeg SUCCESS!")

@@ -23,7 +23,7 @@ from qtpy.QtWidgets import (
 from qtpy.QtCore import Qt, QThread, Signal
 from qtpy.QtGui import QFont, QPixmap
 
-from app_paths import ffmpeg_path as _get_ffmpeg
+from app_paths import ffmpeg_path as _get_ffmpeg, subprocess_args as _sp_args
 
 
 # =============================================================================
@@ -120,7 +120,8 @@ class ConversionWorker(QThread):
                 process = subprocess.run(
                     cmd,
                     capture_output=True,
-                    check=True
+                    check=True,
+                    **_sp_args()
                 )
                 result = ConversionResult(
                     str(video_file), str(output_file),
@@ -418,7 +419,7 @@ class ConverterDialog(QDialog):
 
         ff = _get_ffmpeg()
         try:
-            subprocess.run([ff, '-version'], capture_output=True, check=True)
+            subprocess.run([ff, '-version'], capture_output=True, check=True, **_sp_args())
             self.ffmpeg_path = ff
             self.log_message(f"FFmpeg detected: {ff}")
             return

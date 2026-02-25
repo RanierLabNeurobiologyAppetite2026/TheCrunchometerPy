@@ -26,6 +26,8 @@ import platform
 import subprocess
 import shutil
 
+from app_paths import subprocess_args as _sp_args
+
 
 class AudioPlayer:
     """
@@ -73,6 +75,7 @@ class AudioPlayer:
                     ['/usr/bin/afplay', filepath],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
+                    **_sp_args(),
                 )
                 self._start_wall_time = time.time()
                 self._start_offset = 0.0
@@ -89,6 +92,7 @@ class AudioPlayer:
                      filepath],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
+                    **_sp_args(),
                 )
                 self._start_wall_time = time.time()
                 self._start_offset = 0.0
@@ -138,6 +142,7 @@ class AudioPlayer:
                     cmd,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
+                    **_sp_args(),
                 )
                 self._start_wall_time = time.time()
                 self._start_offset = start_seconds
@@ -153,6 +158,7 @@ class AudioPlayer:
                     ['/usr/bin/afplay', filepath],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
+                    **_sp_args(),
                 )
                 self._start_wall_time = time.time()
                 self._start_offset = 0.0  # afplay can't seek

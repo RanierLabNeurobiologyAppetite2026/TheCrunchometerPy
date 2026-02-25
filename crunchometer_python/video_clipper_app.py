@@ -27,7 +27,7 @@ from qtpy.QtWidgets import (
 from qtpy.QtCore import Qt, QTimer, Signal, QRect, QPoint
 from qtpy.QtGui import QFont, QPixmap, QImage, QPainter, QPen, QBrush, QColor
 
-from app_paths import resource_path, ffmpeg_path as _get_ffmpeg
+from app_paths import resource_path, ffmpeg_path as _get_ffmpeg, subprocess_args as _sp_args
 from audio_player import AudioPlayer
 
 try:
@@ -1101,7 +1101,7 @@ class VideoClipperDialog(QDialog):
                     output_file
                 ]
 
-                subprocess.run(cmd, capture_output=True, check=True)
+                subprocess.run(cmd, capture_output=True, check=True, **_sp_args())
 
             progress.setValue(len(self.segments))
             QMessageBox.information(self, "Success",
@@ -1187,7 +1187,7 @@ class VideoClipperDialog(QDialog):
                     temp_file
                 ])
 
-                result = subprocess.run(cmd, capture_output=True)
+                result = subprocess.run(cmd, capture_output=True, **_sp_args())
                 if result.returncode != 0:
                     # Log error but try without overlay
                     print(f"[DEBUG] Overlay failed for clip {i+1}, retrying without overlay")
@@ -1200,7 +1200,7 @@ class VideoClipperDialog(QDialog):
                         '-c:a', 'aac', '-b:a', '192k',
                         temp_file
                     ]
-                    subprocess.run(cmd_simple, capture_output=True, check=True)
+                    subprocess.run(cmd_simple, capture_output=True, check=True, **_sp_args())
 
             # Create concat list
             progress.setLabelText("Joining clips...")
@@ -1222,7 +1222,7 @@ class VideoClipperDialog(QDialog):
                 output_file
             ]
 
-            subprocess.run(cmd, capture_output=True, check=True)
+            subprocess.run(cmd, capture_output=True, check=True, **_sp_args())
 
             # Cleanup
             os.remove(list_file)

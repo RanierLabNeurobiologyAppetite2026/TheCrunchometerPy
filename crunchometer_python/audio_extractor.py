@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 import logging
 
-from app_paths import ffmpeg_path as _get_ffmpeg, ffprobe_path as _get_ffprobe
+from app_paths import ffmpeg_path as _get_ffmpeg, ffprobe_path as _get_ffprobe, subprocess_args as _sp_args
 
 logger = logging.getLogger(__name__)
 
@@ -179,7 +179,8 @@ class AudioExtractor:
             subprocess.run(
                 [ff, '-version'],
                 capture_output=True,
-                check=True
+                check=True,
+                **_sp_args()
             )
             return ff, fp
         except (subprocess.CalledProcessError, FileNotFoundError):
@@ -257,7 +258,7 @@ class AudioExtractor:
                 str(video_path)
             ]
 
-            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True, **_sp_args())
             return float(result.stdout.strip())
         except Exception as e:
             logger.warning(f"Could not get duration for {video_path}: {e}")
@@ -341,7 +342,8 @@ class AudioExtractor:
             process = subprocess.Popen(
                 cmd,
                 stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE
+                stderr=subprocess.PIPE,
+                **_sp_args()
             )
 
             # Track active process for cancellation

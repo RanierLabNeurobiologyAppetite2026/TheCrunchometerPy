@@ -30,6 +30,7 @@ except ImportError:
         QAudioOutput = None
         QVideoWidget = None
 from crunchometer.core.colors import get_qt_stylesheet_color
+from app_paths import subprocess_args as _sp_args
 
 
 class VideoPlayerDialog(QDialog):
@@ -753,9 +754,9 @@ class VisualValidator(QDialog):
                 import platform
                 system = platform.system()
                 if system == 'Darwin':
-                    subprocess.run(['open', snippet_file])
+                    subprocess.run(['open', snippet_file], **_sp_args())
                 elif system == 'Windows':
-                    subprocess.run(['start', snippet_file], shell=True)
+                    subprocess.run(['start', snippet_file], shell=True, **_sp_args())
                 else:
                     subprocess.run(['xdg-open', snippet_file])
             except Exception as e2:

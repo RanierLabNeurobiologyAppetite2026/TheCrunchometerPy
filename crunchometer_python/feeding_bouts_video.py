@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from enum import Enum
 import numpy as np
 
-from app_paths import ffmpeg_path as _get_ffmpeg
+from app_paths import ffmpeg_path as _get_ffmpeg, subprocess_args as _sp_args
 
 
 class OutputMode(Enum):
@@ -366,7 +366,7 @@ class FeedingBoutsVideoGenerator:
                     temp_clip
                 ])
 
-                result = subprocess.run(cmd, capture_output=True)
+                result = subprocess.run(cmd, capture_output=True, **_sp_args())
                 if result.returncode != 0:
                     # Log error with details
                     error_msg = result.stderr.decode('utf-8', errors='replace') if result.stderr else 'Unknown error'
@@ -387,7 +387,7 @@ class FeedingBoutsVideoGenerator:
                             '-c:a', 'aac', '-b:a', '192k',
                             temp_clip
                         ]
-                        result_simple = subprocess.run(cmd_simple, capture_output=True)
+                        result_simple = subprocess.run(cmd_simple, capture_output=True, **_sp_args())
                         if result_simple.returncode == 0 and os.path.exists(temp_clip):
                             temp_clips.append(temp_clip)
                             print(f"[DEBUG] Bout {i+1} succeeded without overlay")
@@ -517,7 +517,7 @@ class FeedingBoutsVideoGenerator:
 
             cmd.append(output_path)
 
-            result = subprocess.run(cmd, capture_output=True)
+            result = subprocess.run(cmd, capture_output=True, **_sp_args())
             if result.returncode != 0:
                 error_msg = result.stderr.decode('utf-8', errors='replace') if result.stderr else 'Unknown error'
                 raise RuntimeError(f"FFmpeg concat failed: {error_msg}")

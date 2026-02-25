@@ -11,7 +11,7 @@ import cv2
 from typing import List, Tuple
 import json
 
-from app_paths import ffmpeg_path as _get_ffmpeg
+from app_paths import ffmpeg_path as _get_ffmpeg, subprocess_args as _sp_args
 
 
 class SnippetMaker:
@@ -167,7 +167,8 @@ class SnippetMaker:
             result = subprocess.run(
                 cmd,
                 capture_output=True,
-                check=True
+                check=True,
+                **_sp_args()
             )
             return True
 

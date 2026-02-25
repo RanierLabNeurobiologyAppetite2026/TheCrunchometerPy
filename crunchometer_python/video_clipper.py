@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import List, Tuple, Optional
 import numpy as np
 
-from app_paths import ffmpeg_path as _get_ffmpeg, ffprobe_path as _get_ffprobe
+from app_paths import ffmpeg_path as _get_ffmpeg, ffprobe_path as _get_ffprobe, subprocess_args as _sp_args
 
 
 class VideoClipper:
@@ -48,7 +48,7 @@ class VideoClipper:
         # Verify ffmpeg is accessible
         try:
             subprocess.run([ff, '-version'],
-                         capture_output=True, check=True)
+                         capture_output=True, check=True, **_sp_args())
             return ff, fp
         except (subprocess.CalledProcessError, FileNotFoundError):
             raise RuntimeError("FFmpeg not found! Please install ffmpeg.")
@@ -63,7 +63,7 @@ class VideoClipper:
             str(self.video_file)
         ]
 
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        result = subprocess.run(cmd, capture_output=True, text=True, check=True, **_sp_args())
         return float(result.stdout.strip())
 
     def clip_and_join(self,
@@ -118,7 +118,7 @@ class VideoClipper:
             print(f"Processing clip {i+1} ({start_time:.2f}s - {end_time:.2f}s)...")
 
             try:
-                subprocess.run(cmd, capture_output=True, check=True)
+                subprocess.run(cmd, capture_output=True, check=True, **_sp_args())
                 temp_clips.append(output_segment)
             except subprocess.CalledProcessError as e:
                 print(f"Error on segment {i+1}: {e.stderr.decode()}")
@@ -152,7 +152,7 @@ class VideoClipper:
         ]
 
         try:
-            subprocess.run(concat_cmd, capture_output=True, check=True)
+            subprocess.run(concat_cmd, capture_output=True, check=True, **_sp_args())
 
             # Cleanup temporary files
             os.remove(list_file)

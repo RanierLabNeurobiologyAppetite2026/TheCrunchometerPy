@@ -20,7 +20,7 @@ from scipy import signal
 # Try to import ffmpeg/ffprobe paths from app_paths (works in development and frozen)
 # If import fails, define fallback for submodule
 try:
-    from app_paths import ffmpeg_path, ffprobe_path
+    from app_paths import ffmpeg_path, ffprobe_path, subprocess_args as _sp_args
 except ImportError:
     import os
     import shutil
@@ -42,6 +42,14 @@ except ImportError:
             if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
                 return candidate
         return 'ffprobe'
+
+    # Fallback: no-op on non-Windows (app_paths import failed)
+    def _sp_args():
+        import platform as _plat
+        if _plat.system() == 'Windows':
+            import subprocess as _sp
+            return {'creationflags': _sp.CREATE_NO_WINDOW}
+        return {}
 
 logger = logging.getLogger(__name__)
 
@@ -367,7 +375,8 @@ class AudioProcessor:
 
         try:
             proc = subprocess.Popen(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                **_sp_args()
             )
         except FileNotFoundError:
             # ffmpeg not available — fall back to soundfile streaming
@@ -676,7 +685,8 @@ class AudioProcessor:
 
         try:
             proc = subprocess.Popen(
-                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                **_sp_args()
             )
         except FileNotFoundError:
             raise RuntimeError(
@@ -765,7 +775,8 @@ class AudioProcessor:
                     '-of', 'default=noprint_wrappers=1',
                     str(path)
                 ],
-                capture_output=True, text=True, timeout=10
+                capture_output=True, text=True, timeout=10,
+                **_sp_args()
             )
             if result.returncode == 0:
                 info = {}

@@ -137,6 +137,27 @@ def ffplay_path() -> str:
     return _find_binary('ffplay')
 
 
+def subprocess_args() -> dict:
+    """Return extra kwargs for subprocess.Popen/run to suppress console windows.
+
+    On Windows, spawning a console application (ffmpeg, ffplay, ffprobe) via
+    subprocess creates a visible black console window that steals focus.
+    This helper returns {'creationflags': CREATE_NO_WINDOW} on Windows
+    so callers can simply unpack it: subprocess.run(cmd, **subprocess_args()).
+
+    On macOS and Linux this returns an empty dict (no-op).
+
+    Returns
+    -------
+    dict
+        Keyword arguments to pass to subprocess.Popen or subprocess.run.
+    """
+    if _IS_WINDOWS:
+        import subprocess as _sp
+        return {'creationflags': _sp.CREATE_NO_WINDOW}
+    return {}
+
+
 def is_frozen() -> bool:
     """Check whether the application is running as a frozen PyInstaller bundle.
 
