@@ -38,7 +38,7 @@ The Crunchometer is a low-cost, open-source system for detecting, classifying, a
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/TheCrunchometerPy.git
+git clone https://github.com/RanierLabNeurobiologyAppetite2026/TheCrunchometerPy.git
 cd TheCrunchometerPy
 
 # Create and activate a virtual environment (recommended)
@@ -352,3 +352,4 @@ Laboratory Neurobiology of Appetite
 Department of Pharmacology, CINVESTAV
 CIE Cinvestav sede sur
 Mexico City, Mexico
+
